@@ -16,6 +16,6 @@ flint.hears(/^.*\/hello.*$/, function(bot, trigger) {
 });
 ```
 
-* There was a documentation error in the API reference examples that has been fixed. If you were using the examples at the top of the README.md, you should be fine. The documentation had the bot and trigger variables were reversed in several of the "flint.hears()" command example. (ie `flint.hears('/hello', function (trigger, bot) {});` instead of the correct format of `flint.hears('/hello', function (bot, trigger) {});`
+* There was a documentation error in the API reference examples that has been fixed. If you were using the examples at the top of the README.md, you should be fine. The documentation had the bot and trigger variables were reversed in several of the "flint.hears()" command example.
 
 
