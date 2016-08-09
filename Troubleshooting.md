@@ -14,11 +14,11 @@
 
 * If you are using a “bot” account, first, interact with it from a 1:1 room, or make sure you mention it in a group room. In group rooms, bot accounts require a @mention in order to trigger the webhook. Since mentions are part of the messages that flint uses to get look for non reg-ex "flint.hears()" commands, of which are matched on first word, you will need to either switch to reg-ex based commands, or be sure to mention the bot AFTER the non reg-ex command defined in "flint.hears()". For example if you have a ‘/hello’ as the first argument in "flint.hears()", are using a bot account, and type @botname /hello, this will never match as the bot will not hear the "/hello". The mention of “@botname /hello” will not match a string based match on "flint.hears()". You would want to use a regex similar to the following to get a /hello to be recognized by a bot account:
 
-```js
-flint.hears(/^.*\/hello.*$/, function(bot, trigger) {
-  bot.say('hello %s', trigger.personDisplayName);
-});
-```
+  ```js
+  flint.hears(/^.*\/hello.*$/, function(bot, trigger) {
+    bot.say('hello %s', trigger.personDisplayName);
+  });
+  ```
 
 * There was a documentation error in the API reference examples that has been fixed. If you were using the examples at the top of the README.md, you should be fine. The documentation had the bot and trigger variables were reversed in several of the "flint.hears()" command example.
 
