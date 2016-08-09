@@ -2,7 +2,11 @@
 
 #### Flint.hears commands not working
 
-* Make sure that the Flint App can receive inbound public internet connections to whatever you are using as you webhook URL. If you are using Cloud9, either make sure the APP is public, or (if private) that you enable public access in the share menu for the "application". If you don’t have this enabled, cloud9 will require authentication when the Spark API sends an inbound webhook. 
+* Make sure that the Flint App can receive inbound public internet connections to whatever you are using as your 'webhookUrl'. This is not the same as the 'port' setting in the config block. The 'port' setting defines what port the Node JS Express Web Server is listening on, while the 'webhookUrl' is the URL that is sent to the Spark API to reach the Node JS app. This is usually the same port, however, in cases where you are doing port address translation, you will have a different port on the webhook URL (external) than you may have on the port config. For Example if you Node JS flint App is running on port 3000 and you are translating the external port 80, you would want the 'port' config to be '3000', while your 'webhookUrl' will be 'http://myserver/flint'. If it was the opposite, you would have the 'port' as '80' and the 'webhookUrl' as 'http://myserver:3000/flint'
+
+* If you have changed the example webhookUrl to 'http://something/notFlint' make sure you also adjust the Express config to listen on that new URL path. For example: `app.post('/notFlint', webhook(flint));`
+
+* If you are using Cloud9 and running the examples in the 'quickstart' folder, you will either need to make sure the APP is public, or (if private) that you enable public access in the share menu for the Cloud9 application. If you don’t have this enabled, cloud9 will require authentication when the Spark API sends an inbound webhook and essentially block all inbound webhooks from the Cisco Spark API. 
 
 * Make sure you are using the latest version of Flint 4. If you are new to Node JS, this involves either doing an “npm update” or deleting the node_modules directory and doing a “npm install” to get the latest version of the packages defined in your dependencies section of the package.json file (a ^4.0.0, indicated gets the latest version greater that 4.0.0)
 
@@ -17,5 +21,4 @@ flint.hears(/^.*\/hello.*$/, function(bot, trigger) {
 ```
 
 * There was a documentation error in the API reference examples that has been fixed. If you were using the examples at the top of the README.md, you should be fine. The documentation had the bot and trigger variables were reversed in several of the "flint.hears()" command example.
-
 
