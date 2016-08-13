@@ -52,7 +52,7 @@ module.exports = function(flint) {
       htc.enabled = false; // setting initially to default
     }
 
-    // This function is called by the event defined below - flint.on(personExits)
+    // This function is called by the event defined below - bot.on(personExits)
     // While this could be part of the event itself, is separated from the event so that removing it when htc is
     // disabled is easier. 
     //
@@ -85,7 +85,7 @@ module.exports = function(flint) {
         htc.enabled = false; //only need to referece the variable here as it is linked to the bots object store
 
         // remove event (removeListener is an inherited function from EventEmitter)
-        flint.removeListener('personExits', checkin);
+        bot.removeListener('personExits', checkin);
       }
       
       bot.say('**Hotel California** mode deactivated!');
