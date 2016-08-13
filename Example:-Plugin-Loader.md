@@ -1,4 +1,4 @@
-This is an example of a simple use of the flint.use() command to load a plugin. For an example of what a plugin file is structured like, check out [Hotel California](https://github.com/nmarus/flint/wiki/Example:-Hotel-California). This type of flint structure allows you to separate you various flint commands in separate files so that you can enable/disable functionality without modifying the main program file. 
+This is an a modified example from the README that incorporates the flint.use() command to load a plugin. For an example of what a plugin file is structured like, check out [Hotel California](https://github.com/nmarus/flint/wiki/Example:-Hotel-California). This type of application structure allows you to separate you various flint commands in separate files so that you can enable/disable functionality without modifying the main program file. 
 
 ```javascript
 var Flint = require('node-flint');
