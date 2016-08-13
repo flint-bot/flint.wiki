@@ -1,4 +1,4 @@
-This example demonstrates how to use several features of the Flint Framework. This example specifically is focusing on the bot.store() and bot.recall)0 methods. The format of this file is intended to be used with a plugin loaded, but can be easily adapted to the basic examples.
+This example demonstrates how to use several features of the Flint Framework. This example specifically is focusing on the bot.store() and bot.recall)0 methods. The format of this file is intended to be used with a plugin loader, but can be easily adapted to the basic examples.
 
 ```javascript
 module.exports = function(flint) {
@@ -6,7 +6,7 @@ module.exports = function(flint) {
   // set default messages to use markdown globally for this flint instance...
   flint.messageFormat = 'markdown';
 
-  flint.hears('/htc', function(bot, trigger) {
+  flint.hears(/.*/, function(bot, trigger) {
     
     /* 
      * bot.recall(key) - Returns the value of a key in the bot store. This can be any type of data.
@@ -35,18 +35,21 @@ module.exports = function(flint) {
      */
     
     // retrieve value of key 'htc'. When this is ran initially, this will return 'undefined'. 
-    var htcEnabled = bot.recall('htc'); 
+    var htc = bot.recall('htc');  
     
     // if bot has htc key in it's store... 
-    if(htcEnabled) { // aka if htcEnabled is not false'y (null, undefined, boolean:false, the number 0)
+    if(htc) { // aka if htc is not false'y (null, undefined, boolean:false, the number 0)
       // get value of key, and link the var 'htcEnabled' to the bots object store
-      htcEnabled = bot.recall('htc');
+      htc = bot.recall('htc');
     } 
     
     // else, htc key does not exist. (this will happen on first time running as 'htcEnabled' will be 'undefined'
     else {
-      // create key and store default value
-      htcEnabled = bot.store('htc', false); // setting initially to default
+      // init key
+      htc = bot.store('htc', {});
+    
+      // store default value
+      htc.enabled = false; // setting initially to default
     }
 
     // This function is called by the event defined below - flint.on(personExits)
@@ -61,41 +64,48 @@ module.exports = function(flint) {
       // htc is enabled for the bot object returned by the event trigger. 
       //
       // if room bot has htcEnabled...
-      if(eventBot && eventBot.active && eventBot.recall('htc')) { 
+      if(eventBot && eventBot.active && htc.enabled) { 
         // wait 5 seconds, add person back, and let them know they can never leave!
         setTimeout(() => {
-          // add person back to room...
-          eventBot.add(person.emails[0]);
-
-          // let person know  where they ended up... 
           var email = person.emails[0];
           var name = person.displayName.split(' ')[0]; // reference first name
+
+          // add person back to room...
+          eventBot.add(email);
+
+          // let person know  where they ended up... 
           eventBot.say('<@personEmail:%s|%s>, you can **check out any time you like**, but you can **never** leave!', email, name);
         }, 5000); // 5000 ms = 5 seconds
       } 
     }
     
     // if htc mode active (turn off)
-    if(htcEnabled) {
-      htcEnabled = false; //only need to referece the variable here as it is linked to the bots object store
+    if(_.toLower(trigger.args[1]) === 'close') {
+      if(htc.enabled) {
+        htc.enabled = false; //only need to referece the variable here as it is linked to the bots object store
 
+        // remove event (removeListener is an inherited function from EventEmitter)
+        flint.removeListener('personExits', checkin);
+      }
+      
       bot.say('**Hotel California** mode deactivated!');
-      
-      // remove event (removeListener is an inherited function from EventEmitter)
-      flint.removeListener('personExits', checkin); 
-    } 
-    
-    // else htc mode not active (turn on)
-    else {
-      htcEnabled = true; //only need to referece the variable here as it is linked to the bots object store
-
-      bot.say('**Hotel California** mode activated!'); 
-      
-      // create event
-      flint.on('personExits', checkin);
     }
     
-  });
+    // else htc mode not active (turn on)
+    else if(_.toLower(trigger.args[1]) === 'open') {
+      if(!htc.enabled) {
+        htc.enabled = true; //only need to referece the variable here as it is linked to the bots object store
 
+        // create event
+        bot.on('personExits', checkin);
+      }
+
+      bot.say('**Hotel California** mode activated!');       
+    }
+
+    else {
+      bot.say('You see a shimmering light, but it is growing dim...');
+    }
+  });
 };
 ```
