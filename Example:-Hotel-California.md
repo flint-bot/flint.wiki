@@ -1,4 +1,4 @@
-This example demonstrates how to use several features of the Flint Framework. This example specifically is focusing on the bot.store() and bot.recall)0 methods. The format of this file is intended to be used with a plugin loader, but can be easily adapted to the basic examples.
+This example demonstrates how to use several features of the Flint Framework. This example specifically is focusing on the bot.store() and bot.recall() methods. The format of this file is intended to be used with a [plugin loader](https://github.com/nmarus/flint/wiki/Example:-Plugin-Loader), but can be easily adapted to the basic examples.
 
 ```javascript
 module.exports = function(flint) {
