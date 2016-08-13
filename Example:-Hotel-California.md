@@ -39,11 +39,11 @@ module.exports = function(flint) {
     
     // if bot has htc key in it's store... 
     if(htc) { // aka if htc is not false'y (null, undefined, boolean:false, the number 0)
-      // get value of key, and link the var 'htcEnabled' to the bots object store
+      // get value of key, and link the var 'htc' to the bots object store
       htc = bot.recall('htc');
     } 
     
-    // else, htc key does not exist. (this will happen on first time running as 'htcEnabled' will be 'undefined'
+    // else, htc key does not exist. (this will happen on first time running as 'htc' will be 'undefined'
     else {
       // init key
       htc = bot.store('htc', {});
@@ -63,7 +63,7 @@ module.exports = function(flint) {
       // flint will trigger this even for every person that exists a room it is in. This if statement verifies if     
       // htc is enabled for the bot object returned by the event trigger. 
       //
-      // if room bot has htcEnabled...
+      // if room bot has htc.enabled...
       if(eventBot && eventBot.active && htc.enabled) { 
         // wait 5 seconds, add person back, and let them know they can never leave!
         setTimeout(() => {
