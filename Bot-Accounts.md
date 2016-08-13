@@ -1,12 +1,12 @@
-When using "Bot Accounts" the major differences are:
+**When using "Bot Accounts" the major differences are:**
 
 * Webhooks for message:created only trigger when the Bot is mentioned by name
 * Unable to read messages in rooms using the Spark API
 * Unable to become moderators
 
-Differences with trigger.args using Flint with a "Bot Account":
+**Differences with trigger.args using Flint with a "Bot Account":**
 
-The trigger.args array is a shortcut in processing the trigger.text string. It consists of an array of th ewords that are in the trigger.message string split by one or more spaces. Punctation is included if there is no space between the symbol and the word. With bot accounts, this behaves a bit differently. 
+The trigger.args array is a shortcut in processing the trigger.text string. It consists of an array of the words that are in the trigger.message string split by one or more spaces. Punctation is included if there is no space between the symbol and the word. With bot accounts, this behaves a bit differently. 
 
 * If defining a flint.hears() using a string (not regex), trigger.args is a filtered array of words from the message that begin with the first match of the string. 
 
@@ -21,4 +21,4 @@ The trigger.args array is a shortcut in processing the trigger.text string. It c
         * args[2] : `'tacos,'`
         * args[3] : `'Bot!'`
 
-* If defining a flint.hears() using regex, trigger.args array is the entire message.
+* If defining a flint.hears() using regex, the trigger.args array is the entire message.
