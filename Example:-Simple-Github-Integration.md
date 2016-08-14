@@ -1,5 +1,7 @@
 This example demostrates integrating with a external API. The format of this file is intended to be used with a [plugin loader](https://github.com/nmarus/flint/wiki/Example:-Plugin-Loader), but can be easily adapted to the basic examples in the [README.md](https://github.com/nmarus/flint/blob/master/README.md).
 
+You can demo this code by adding the bot 'code@sparkbot.io' to a room. Note that since this is using a bot account, that when interacting in a 1:1 room, you can simply use the command. i.e. `readme name/repo`
+
 ```javascript
 var GitHubApi = require("github");
 var request = require('request');
