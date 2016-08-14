@@ -1,5 +1,7 @@
 This example demonstrates how to use several features of the Flint Framework. This example specifically is focusing on the bot.store() and bot.recall() methods, but also shows how to attach events to the bot class instead of the flint class. The format of this file is intended to be used with a [plugin loader](https://github.com/nmarus/flint/wiki/Example:-Plugin-Loader), but can be easily adapted to the basic examples  in the [README.md](https://github.com/nmarus/flint/blob/master/README.md).
 
+You can demo this code by adding the bot 'hotelcalifornia@sparkbot.io' to a room. Note that since this is using a bot account, you will not want to use this in a 1:1 room as it will never trigger. 
+
 ```javascript
 var _ = require('lodash');
 
