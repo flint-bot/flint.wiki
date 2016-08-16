@@ -21,8 +21,8 @@ module.exports = function(flint) {
         var files = res.files;
         var sources = _.keys(files);
         _.forEach(sources, source => {
-          var code = util.format('```\n%s\n```\n', files[source].content);
-          bot.say({markdown: code});
+          var code = util.format('```\n%s\n```\n', new Buffer(files[source].content)).toString();
+          bot.say(code);
         });
       } else {
         bot.say('Sorry, that is an invalid Gist ID');
@@ -35,8 +35,8 @@ module.exports = function(flint) {
 
     request.get(url, function(err, res, body) {
       if(!err) {
-        var md = util.format('```\n%s\n```\n', body);
-        bot.say({markdown: md});
+        var fetched = util.format('```\n%s\n```\n', body);
+        bot.say(fetched);
       }
     });
   }, '**fetch <url>** - Render URL that references raw code');
@@ -46,8 +46,8 @@ module.exports = function(flint) {
     var repo = trigger.args[1].split('/')[1];
     github.repos.getReadme({user: user, repo: repo}, function(err, res) {
       if(!err)  {
-        var md = new Buffer(res.content, 'base64').toString();
-        bot.say({markdown: md});
+        var readme = new Buffer(res.content, 'base64').toString();
+        bot.say(readme);
       } else {
         bot.say('Sorry, that is an invalid Git Repository');
       }
