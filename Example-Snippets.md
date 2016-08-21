@@ -1,7 +1,3 @@
-## Example Snippets
-
-These are not complete working examples, but rather parts that would of a larger application. This extends on the basic examples found in the README.md
-
 #### Markdown
 
 ```js
