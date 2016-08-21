@@ -25,7 +25,6 @@ flint.start();
 
 // register plugins
 flint.on('start', function() {
-  // register plugins
   fs.readdirSync(pluginFolder).forEach(function(plugin) {
     var newPlugin = path.join(pluginFolder, plugin);
     if(path.parse(newPlugin).ext === '.js') {
