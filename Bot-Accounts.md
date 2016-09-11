@@ -2,7 +2,6 @@
 
 * Webhooks for message:created only trigger when the Bot is mentioned by name
 * Unable to read messages in rooms using the Spark API
-* Unable to become moderators
 
 **Differences with trigger.args using Flint with a "Bot Account":**
 
